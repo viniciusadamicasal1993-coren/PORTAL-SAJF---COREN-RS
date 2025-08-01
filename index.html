@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Andamento de Processos – Coren‑RS</title>
+  <!-- Estilo principal -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <img src="logo.png" alt="Logotipo Coren‑RS">
+    <h1>Atualizações de Processos Administrativos e Judiciais</h1>
+  </header>
+  <main>
+    <p>
+      Bem‑vindo à página interna de acompanhamento de processos da
+      <strong>Assessoria Jurídica da Fiscalização</strong> do Conselho Regional de
+      Enfermagem do Rio Grande do Sul. A tabela abaixo lista cada processo por
+      número, ação, parte (responsável ou entidade), prazo e observações
+      relevantes. Ela consolida o andamento das Ações Civis Públicas (ACPs) e
+      demais processos em curso.
+    </p>
+    <table id="process-table">
+      <thead>
+        <tr>
+          <th>Número do processo</th>
+          <th>Ação</th>
+          <th>Parte</th>
+          <th>Prazo</th>
+          <th>Observações</th>
+        </tr>
+      </thead>
+            <tbody id="process-body">
+      </tbody>
+    </table>
+    <script>
+      // Carrega dados dinâmicos a partir de um arquivo JSON e monta a tabela.
+      fetch('processos.json')
+        .then(function (response) {
+          return response.json();
+        })
+        .then(function (data) {
+          var tbody = document.getElementById('process-body');
+          data.forEach(function (item) {
+            var tr = document.createElement('tr');
+            var cols = [
+              { key: 'numero_processo', label: 'Número do processo' },
+              { key: 'acao', label: 'Ação' },
+              { key: 'parte', label: 'Parte' },
+              { key: 'prazo', label: 'Prazo' },
+              { key: 'observacoes', label: 'Observações' }
+            ];
+            cols.forEach(function (col) {
+              var td = document.createElement('td');
+              td.textContent = item[col.key] || '';
+              td.setAttribute('data-label', col.label);
+              tr.appendChild(td);
+            });
+            tbody.appendChild(tr);
+          });
+        })
+        .catch(function (error) {
+          console.error('Erro ao carregar dados:', error);
+          var tbody = document.getElementById('process-body');
+          tbody.innerHTML = '<tr><td colspan="5">Erro ao carregar dados.</td></tr>';
+        });
+    </script>
+  </main>
+  <footer>
+    <p>Uso interno – Coren‑RS – Assessoria Jurídica da Fiscalização</p>
+  </footer>
+</body>
+</html>
